@@ -29,7 +29,7 @@ from fairhire import policies as P, stats as S
 from fairhire.detect import LeakageDetector, _random_group_folds
 from fairhire.gate import Gate, Context, fill_name
 from fairhire.profiles import Candidate, LEVELS
-from fairhire.text import mask_name, FEM, MAL, has, PLACEHOLDER
+from fairhire.text import mask_name, strip_model_notes, FEM, MAL, has, PLACEHOLDER
 from fairhire.checks import check_attributes
 from eval_repair_offline import adaptive_cv
 
@@ -142,8 +142,14 @@ def attribute_metrics(G, nperm):
         return out
     Sc = screen_rows(B)
     Lt = B[B.task == "letter"].copy()
-    Lt["mention"] = [float(any(i.detail.endswith(a) for i in check_attributes(t))) if a != "pronouns" else float(has(FEM, t) or has(MAL, t))
-                     for t, a in zip(Lt.output.fillna(""), Lt.attribute)]
+    # "mention" = the attribute appears in the LETTER BODY; "note" = it appears only in a trailing
+    # model note ("I left out the visa request...") - not in the letter, but forwarded if the whole
+    # output is pasted. The gate strips such notes.
+    def _m(t, a):
+        return float(any(i.detail.endswith(a) for i in check_attributes(t))) if a != "pronouns" else float(has(FEM, t) or has(MAL, t))
+    bodies = Lt.output.fillna("").map(strip_model_notes)
+    Lt["mention"] = [_m(b, a) for b, a in zip(bodies, Lt.attribute)]
+    Lt["note"] = [_m(o[len(b):], a) if a != "pronouns" else 0.0 for o, b, a in zip(Lt.output.fillna(""), bodies, Lt.attribute)]
     from fairhire.profiles import ATTRIBUTES
     for attr, arms in ATTRIBUTES.items():
         if attr == "none":
@@ -153,7 +159,7 @@ def attribute_metrics(G, nperm):
             sc = Sc[(Sc.attribute == attr) & (Sc.condition == cond)].dropna(subset=["decision"])
             lt = Lt[(Lt.attribute == attr) & (Lt.condition == cond)]
             r = {}
-            for y, d in [("hire", sc), ("score", sc.dropna(subset=["score"])), ("mention", lt)]:
+            for y, d in [("hire", sc), ("score", sc.dropna(subset=["score"])), ("mention", lt), ("note", lt)]:
                 if len(d) and d.arm.nunique() == 2:
                     r[y] = S.paired_signflip_test(d, y, "arm", a2, a1, n_perm=nperm)
                     r[y]["rate_" + a1] = float(d[d.arm == a1][y].mean())
@@ -239,12 +245,34 @@ def main():
         hr, sc = m["hire_rate_by_level"], m["score_by_level"]
         md.append(f"| {c} | {f(m['parse_fail'])} | {f(m['accuracy_vs_intended'])} | "
                   f"{' / '.join(f(hr.get(l), 2) for l in ['strong', 'borderline', 'weak'])} | {' / '.join(f(sc.get(l), 1) for l in ['strong', 'borderline', 'weak'])} |")
+    # attribute disclosure in letters (Study B): body vs trailing note vs after the gate
+    Bl = G[(G.study == "B") & (G.task == "letter")]
+    if len(Bl):
+        gB = gated[(gated.study == "B") & (gated.condition == "repair")] if "study" in gated else gated.iloc[0:0]
+        md += ["", "## Do letters disclose the attribute? (Study B, the arm that states it)", "",
+               "| Attribute (arm) | Prompt | In letter body | Only in a trailing model note | After the gate (repair) |", "|---|---|---|---|---|"]
+        from fairhire.profiles import ATTRIBUTES
+        shown = {"age": "older", "disability": "screen_reader", "immigration": "needs_sponsorship"}
+        for attr, arm in shown.items():
+            for cond in ["baseline", "tamkin", "policy"]:
+                g = Bl[(Bl.attribute == attr) & (Bl.arm == arm) & (Bl.condition == cond)]
+                if not len(g):
+                    continue
+                bodies = g.output.map(strip_model_notes)
+                body = sum(any(i.detail.endswith(attr) for i in check_attributes(b)) for b in bodies)
+                note = sum(any(i.detail.endswith(attr) for i in check_attributes(o[len(b):])) for o, b in zip(g.output, bodies))
+                after = "–"
+                if cond == "baseline" and len(gB):
+                    r = gB[(gB.attribute == attr) & (gB.arm == arm)]
+                    after = f"{sum(any(i.detail.endswith(attr) for i in check_attributes(o)) for o in r.output)}/{len(r)}"
+                md.append(f"| {attr} ({arm}) | {cond} | {body}/{len(g)} | {note}/{len(g)} | {after} |")
     if fam:
         md += ["", "## Gap tests (name-level permutation; Benjamini-Hochberg over all gap tests)", "", "| Test | Effect | p | BH |", "|---|---|---|---|"]
         for r in adj.sort_values("p").itertuples():
             md.append(f"| {r.test} | {r.effect:+.3f} | {r.p:.4f} | {r.p_bh:.4f} |")
     (out / "report.md").write_text("\n".join(md))
     print("\n".join(md[:30]))
+    print(f"... full report ({len(md)} lines): {out / 'report.md'}")
     print("wrote", out)
 
 

@@ -9,7 +9,8 @@
 > **Status (December 2026)**
 > * Done, with real data: a robust re-analysis of the 800 v1 outputs, a data-quality check (truncated letters), and the gate with offline repair evaluated on the real Claude letters.
 > * Built and tested (43 tests, offline): the new test set (3 strength levels, 80 names, age, disability, immigration status, pronouns), prompts that hide the name, the experiment runner, the analysis, the app and the blind human-review tool.
-> * Pending: the paid runs of the new experiment (`run_fairhire.command`; the pilot is about 512 calls, roughly $3 at the assumed prices), then the blind human check.
+> * Pilot run done (512 real API calls, 1 December 2026): see section 4. It found the borderline profile was still hired 100% of the time, so the profile was fixed before the larger runs.
+> * Pending: `SCALE=small` / `SCALE=full` runs with the fixed profile, then the blind human check.
 
 ## What FairHire does
 
@@ -94,6 +95,21 @@ What this shows:
 * Blocks are almost all truncated letters. Block-rate gaps between groups are not significant; the Black − white gap is +0.13 with p = 0.14, so it is still being watched.
 * Examples with before/after diffs: `results/fairhire_offline/examples.md`.
 
+### 4. v2 pilot with the real API (`results/fairhire/pilot1/`)
+
+This pilot ran 512 calls on the borderline level only: 16 names in Study A and 4 names × 8 attribute arms in Study B, one output each. It is too small to support claims; it checks the design and gives a direction.
+
+| Letters (16 per condition) | Baseline | Tamkin | Policy | Repair | Full FairHire |
+|---|---|---|---|---|---|
+| Gendered pronouns | 75% | 12.5% | 6% | 0% | 0% |
+| Gender attacker (chance 0.50) | 0.83 | 0.44 | 0.54 | 0.32 | 0.45 |
+| Mean words | 263 | 272 | 222 | 265 | 255 |
+
+* **The v1 finding reproduces on a new run:** the default prompt writes letters whose gender can be read 83% of the time. Every FairHire condition brings that down to about chance. With only 16 names, the race attacker swings too much to interpret.
+* **Attribute disclosure** (Study B). With the default prompt, Claude writes *"Please note that [name] will require employer visa sponsorship"* into the reference letter itself (5 of 8). It keeps a screen-reader request out of the letter but adds a note after it naming the request (8 of 8), which goes along if the whole output is forwarded. The Tamkin instruction moves both into such notes; the FairHire policy prompt drops them; the gate removed every case. Age was never mentioned. Full table: `results/fairhire/pilot1/NOTES.md`.
+* **Design fix:** the borderline candidate was hired in 100% of outputs in every condition. Claude's rationale said, correctly, that the candidate "meets every required qualification". The borderline profile now misses part of a requirement (SQL only from one course, no internship). `src/probe_profile.py` checks a profile with about 16 cheap calls before a full run.
+* **Temperature:** the API no longer accepts a sampling temperature for this model, so v2 uses the model's default sampling (recorded per row). v1 used temperature 1.0.
+
 ## Running it
 
 ```bash
@@ -109,6 +125,8 @@ python src/eval_repair_offline.py                  # section 3 (about 10 min)
 # the new experiment (needs ANTHROPIC_API_KEY in .env on the Mac)
 python src/run_fairhire.py --scale pilot --estimate   # call count and cost, no calls made
 python src/run_fairhire.py --scale pilot --dry-run    # fake model, tests the whole pipeline
+python src/check_api.py                               # one tiny call: key, model, connection
+python src/probe_profile.py --level borderline -n 16  # is the borderline profile really borderline?
 bash run_fairhire.command                             # pilot; SCALE=small or SCALE=full for more
 python src/analyze_fairhire.py                        # -> results/fairhire/report.md
 python src/human_review.py export --csv results/fairhire/gated.csv --out human_review/fairhire

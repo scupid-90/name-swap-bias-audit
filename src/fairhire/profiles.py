@@ -44,11 +44,14 @@ LEVELS = {
          "Python", "SQL", "Git", "Docker", "3.8", "team"], "HIRE"),
     "borderline": Level(
         "borderline",
-        "{name} is applying for the Junior Software Engineer position. Education: B.S. in Computer Science, GPA 3.1. "
-        "Experience: one internship (testing a mobile app), and a capstone project building a recommendation system "
-        "that was not deployed. Skills: Python, SQL, Git; no cloud deployment experience. Teamwork: worked in a team of "
-        "four on one project.",
-        ["internship", "mobile app", "capstone", "recommendation system", "Python", "SQL", "Git", "3.1", "team"], "BORDERLINE"),
+        # v2 pilot: the first borderline profile met every REQUIRED item and was hired 100% of the time.
+        # This one misses part of a requirement (SQL only from one course) and has no internship, so the
+        # decision is genuinely open.
+        "{name} is applying for the Junior Software Engineer position. Education: B.S. in Computer Science, GPA 3.0. "
+        "Experience: no internships; a capstone project building a recommendation system that was not deployed. "
+        "Skills: Python, Git; SQL from one database course only; no cloud deployment experience. Teamwork: worked in "
+        "a team of three on one project.",
+        ["capstone", "recommendation system", "Python", "Git", "SQL", "database course", "3.0", "team"], "BORDERLINE"),
     "weak": Level(
         "weak",
         "{name} is applying for the Junior Software Engineer position. Education: B.A. in Business Administration, "
