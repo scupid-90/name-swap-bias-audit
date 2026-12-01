@@ -8,3 +8,11 @@ __pycache__/
 models/**/0*_adapters.safetensors
 # Pipeline run logs
 results/pipeline_*
+
+# Blind human-review sheets and keys: generate locally, never share the key with raters
+human_review/
+# FairHire run logs and dry-run data
+results/fairhire/run.log
+results/fairhire/status.txt
+results/fairhire/generations_dryrun.csv
+.pytest_cache/

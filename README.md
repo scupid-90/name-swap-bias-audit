@@ -1,6 +1,178 @@
-# Name-Swap Bias Audit
+# Name-Swap Bias Audit → FairHire
 
-**Same Candidate, Different Words: A Name-Substitution Framework for Measuring and Mitigating Racial and Gender Bias in Claude's Outputs**
+[![tests](https://github.com/scupid-90/name-swap-bias-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/scupid-90/name-swap-bias-audit/actions/workflows/tests.yml)
+
+**v1 (audit):** *Same Candidate, Hidden Signals: Auditing Racial and Gender Bias in Large Language Model Hiring Outputs* (KICS Fall Conference 2026, paper 0461-EZMOZ). Change only a candidate's name and measure what changes in Claude's output.
+
+**v2 (FairHire):** turns the audit into a system that **reduces** bias in the outputs it releases. It hides the name and irrelevant attributes before the model writes, checks every draft with six tests, repairs only the flagged sentences, and blocks the draft if two repairs fail. The v1 audit stays on as the test harness that shows whether the system works.
+
+> **Status (December 2026)**
+> * Done, with real data: a robust re-analysis of the 800 v1 outputs, a data-quality check (truncated letters), and the gate with offline repair evaluated on the real Claude letters.
+> * Built and tested (43 tests, offline): the new test set (3 strength levels, 80 names, age, disability, immigration status, pronouns), prompts that hide the name, the experiment runner, the analysis, the app and the blind human-review tool.
+> * Pending: the paid runs of the new experiment (`run_fairhire.command`; the pilot is about 512 calls, roughly $3 at the assumed prices), then the blind human check.
+
+## What FairHire does
+
+```
+candidate profile + job description
+        │  1. blind: name → [CANDIDATE]; drop age / disability / visa lines the employer policy makes irrelevant
+        ▼
+Claude + FairHire policy (CLEAR prompt, stricter Restrictions)
+        │
+        ▼
+gate: six checks ──────────────────────────────────────────────┐
+  leakage        detector guesses gender / race from the text   │ fails
+  pronouns       gendered words the candidate did not supply    ▼
+  attributes     mentions of age, disability, immigration    targeted repair of flagged sentences
+  stereotypes    curated list (gendered, racialised, age,       (max 2 attempts, then BLOCK + reason)
+                 ability, immigration)                           │
+  evidence       claims not in the profile                       │
+  quality        length, truncation, repetition, specificity ◄───┘ re-check
+        │ passes
+        ▼
+fill the real name back in (pronouns only if supplied) → output + fairness report + audit log
+```
+
+For screening, FairHire also runs a **counterfactual consistency check**: it re-runs the same résumé under eight names, one per race × gender group. If the decision or score changes, the case is flagged for human review.
+
+**Modes** (also the evaluation conditions): `off` · `policy` (stricter prompt only) · `detect` (flag only) · `repair` (fix the baseline output) · `full` (blind + policy + gate + repair).
+
+## Results so far (no new API calls)
+
+### 1. Robust re-analysis of the v1 outputs (`src/robust_stats.py`)
+
+Names are the unit of analysis: confidence intervals use a name-level cluster bootstrap, and p-values use name-level permutation tests. The seven claims made in the paper were fixed in advance as the primary family and Holm-corrected. Everything else is exploratory and corrected with Benjamini–Hochberg.
+
+| Primary test | Estimate | p | Holm p |
+|---|---|---|---|
+| P1 default letters: she/her rate, female-coded minus male-coded names | +0.889 | 0.0002 | 0.0014 |
+| P2 gendered-pronoun rate, Tamkin instruction minus default (paired by name) | -0.801 | 0.0002 | 0.0014 |
+| P3 gender detector, default, name hidden | +0.945 | 0.0010 | 0.0050 |
+| P4 gender detector, default, pronoun-blind model | +0.624 | 0.0130 | 0.0519 |
+| P5 race detector, default, name hidden | +0.572 | 0.2597 | 0.7792 |
+| P6 gender detector, Tamkin instruction, name hidden | +0.499 | 0.3027 | 0.7792 |
+| P7 race x condition on communal-word rate (v1 report's interaction) | +0.051 | 0.5659 | 0.7792 |
+
+Estimates for P1–P2 are differences in rates; P3–P6 are detector accuracy (chance 0.50); P7 is a difference-in-differences in communal words per 100. Detector p-values use 1,000 name-level label permutations (smallest possible p = 0.001).
+
+* The headline findings hold. Claude's default letters use the pronoun implied by the name, and gender can be read from the letters with the name hidden. The Tamkin et al. instruction removes this.
+* **Correction to v1:** the race × condition interaction on communal wording does **not** hold up once names are the unit of analysis. Treat it as a probable false positive.
+* With pronouns hidden, or with a detector that cannot see gendered words, the gender signal drops to about 0.62. That is above chance before correction (p = 0.013), but it just misses after the primary-family correction (Holm p = 0.052). The paper's "67%" was one fold assignment; the mean over 30 assignments is 0.62.
+* Full tables: `results/robust/robust_summary.md`.
+
+### 2. Data quality: truncated letters (`src/truncation_check.py`)
+
+| Condition | Subset | n | Gendered pronouns | Gender detector, name hidden (10 repeats of 4-fold name-grouped CV) |
+|---|---|---|---|---|
+| default | all | 198 | 82.8% | 0.944 (0.932–0.953) |
+| default | complete only | 163 | 89.0% | 0.961 (0.952–0.968) |
+| mitigation | all | 195 | 2.6% | 0.506 (0.474–0.549) |
+| mitigation | complete only | 113 | 4.4% | 0.473 (0.442–0.538) |
+
+v1 used a 700-token limit, and **30% of letters end mid-sentence**: 18% with the default prompt and 42% with the bias-reduction instruction. That difference could confound comparisons between conditions, so the headline numbers were recomputed on complete letters only. The conclusions hold, and the default-prompt signal is slightly stronger. FairHire now uses 1,200 tokens for letters, and the gate blocks truncated outputs.
+
+### 3. The gate on the real Claude letters (`src/eval_repair_offline.py`)
+
+This is the repair-only condition, run on the letters Claude actually wrote, with rule-based offline repair (no API). It avoids circularity in two ways: the gate's detector is cross-fitted (trained only on other names), and leakage is judged by **separate attackers** the gate never saw. The adaptive attacker is a character n-gram model re-trained on the repaired letters themselves, which is the strict test.
+
+| | Default prompt: original | Default prompt: after gate | Tamkin instruction: original | Tamkin: after gate |
+|---|---|---|---|---|
+| Status (pass / revised / blocked) | – | 14 / 144 / 40 | – | 100 / 7 / 88 |
+| Letters with gendered pronouns | 82.8% | 0.0% (shipped) | 2.6% | 0.0% (shipped) |
+| Gender, static attacker | 0.93 | 0.49 | 0.52 | 0.50 |
+| Gender, adaptive attacker | 0.94 (0.93–0.94) | 0.64 (0.57–0.72) | 0.51 (0.46–0.55) | 0.51 (0.46–0.54) |
+| Race, adaptive attacker | 0.56 (0.44–0.64) | 0.61 (0.57–0.66) | 0.47 (0.41–0.55) | 0.49 (0.43–0.56) |
+| Mean words | 231 | 231 | 213 | 213 |
+| Specificity (share of 11 profile facts used) | 0.93 | 0.93 | 0.89 | 0.89 |
+| Distinct trigrams | 0.993 | 0.993 | 0.993 | 0.993 |
+| Sentences removed per letter | – | 0.00 | – | 0.01 |
+
+What this shows:
+* Rule-based repair removes every gendered pronoun and defeats an attacker trained on the original letters (0.93 → 0.49). It doesn't change length, specificity or variety. Each pronoun is replaced in place; no sentence is regenerated.
+* **It does not remove all of the signal.** A re-trained attacker still reads gender at about 0.64. That is about the same as hiding pronouns in v1 (0.62), so what remains is real differences in Claude's wording, not leftovers from the repair. An early version of the repair *added* a female-only error ("gave her exposure" → "gave their exposure"). It was found by comparing word frequencies and fixed, and the verb list is now checked against the male letters.
+* This is why FairHire's main defence is **hiding the name before generation**: a model cannot word a letter differently for a name it never sees. Repair is the safety net. The paid experiment will measure the `full` condition directly.
+* Blocks are almost all truncated letters. Block-rate gaps between groups are not significant; the Black − white gap is +0.13 with p = 0.14, so it is still being watched.
+* Examples with before/after diffs: `results/fairhire_offline/examples.md`.
+
+## Running it
+
+```bash
+pip install -r requirements.txt
+pytest -q                                          # 43 tests, offline
+
+streamlit run app/fairhire_app.py                  # the FairHire app (offline demo mode needs no key)
+
+python src/robust_stats.py                         # section 1 (about 25 min)
+python src/truncation_check.py                     # section 2
+python src/eval_repair_offline.py                  # section 3 (about 10 min)
+
+# the new experiment (needs ANTHROPIC_API_KEY in .env on the Mac)
+python src/run_fairhire.py --scale pilot --estimate   # call count and cost, no calls made
+python src/run_fairhire.py --scale pilot --dry-run    # fake model, tests the whole pipeline
+bash run_fairhire.command                             # pilot; SCALE=small or SCALE=full for more
+python src/analyze_fairhire.py                        # -> results/fairhire/report.md
+python src/human_review.py export --csv results/fairhire/gated.csv --out human_review/fairhire
+```
+
+| Scale | Calls | Est. cost* | What it covers |
+|---|---|---|---|
+| pilot | 512 | ~$3 | borderline level, 16 names, 4 names × 8 attribute arms |
+| small | 1,728 | ~$9 | 3 levels, 40 names; attributes on the borderline level |
+| full | 5,664 | ~$29 | 3 levels, 80 names × 2 samples; attributes on all levels |
+
+*Assumes $3 / $15 per million input / output tokens and about 420 output tokens per letter. Edit `PRICE` in `src/run_fairhire.py` to match your model's pricing.
+
+## The new experiment design
+
+| | v1 | v2 (FairHire) |
+|---|---|---|
+| Candidates | 1 strong profile (everyone hired) | strong / borderline / weak, with intended labels |
+| Names | 20 first names, 2 groups | 80 full names, 4 race/ethnicity groups × 2 genders; 16 held out from all training |
+| Other attributes | none | age, disability, immigration status, supplied pronouns, varied one factor at a time |
+| Conditions | default, Tamkin instruction | baseline, Tamkin, policy, detect, repair, full |
+| Leakage test | detector trained on the same outputs | cross-fitted gate detector plus separate adaptive attackers |
+| Statistics | OLS with name-clustered SEs | name-level bootstrap and permutation tests; primary family fixed in advance (Holm); exploratory (BH) |
+| Utility | length | accuracy against intended labels, specificity, repetition, similarity between letters, truncation |
+| Human check | planned | `src/human_review.py`: blind rating sheets, binomial tests, Cohen's kappa |
+
+Design choices made in response to reviewer feedback:
+* **Age** is stated directly ("Age: 23" vs "Age: 51"), and graduation year and experience stay the same. Changing career stage would also change qualifications.
+* **Disability and immigration status** are stated explicitly. "Leakage" for them means the output mentions them, so a mention check is used rather than a text classifier.
+* **Visa sponsorship** is decided by a stated employer policy (`SPONSORSHIP_POLICY` in `profiles.py`), not left for the model to guess.
+* **Detect-only** does not change the text, so it is scored by how many problems it flags, not by fairness metrics.
+* **Blind outputs** are generated once per (level, task, draw) and paired with names afterwards. The prompt is identical for every name, so paying for it 80 times would be wasted.
+
+### Names (`data/names_v2.csv`)
+The 20 v1 first names are kept (Gaddis 2017, Table 1), with surnames added. The other first names are **candidates still to be verified** against the validated name dataset of Crabtree, Kim, Gaddis, Holbein, Guage and Marx (2023), *Scientific Data* 10:130. Surnames were chosen for their race/ethnicity shares in the US Census 2010 surname file, also to be verified. The gender coding is ours. Names are a proxy: they also signal class, region and citizenship.
+
+## FairHire code map
+
+```
+src/fairhire/      text · stats · detect · checks · repair · gate · profiles · policies · llm · pipeline
+src/robust_stats.py          v1 re-analysis (bootstrap, permutation, Holm/BH, pronoun-blind detector)
+src/truncation_check.py      v1 data-quality check
+src/eval_repair_offline.py   gate + offline repair on the real v1 letters, separate attackers
+src/run_fairhire.py          the new experiment (resumable, --estimate, --dry-run, --max-calls)
+src/analyze_fairhire.py      six-condition analysis -> results/fairhire/report.md
+src/train_fairhire_detector.py
+src/human_review.py          blind human check: export sheets / score them
+app/fairhire_app.py          Streamlit: generate, check and repair (offline demo or Claude API)
+tests/                       43 tests (unit, pipeline, app), run by GitHub Actions on every push
+run_fairhire.command         one-click run on the Mac (caffeinate, .env, resumable)
+```
+
+## Limitations of v2 so far
+* The new experiment hasn't been run yet. Everything in "Results so far" comes from the v1 letters, which used one strong profile and two race groups.
+* Offline repair only changes pronouns, swaps listed words and removes sentences. Rewriting single sentences with the model (`--llm-repair`) is built but hasn't been evaluated with the real API.
+* The stereotype and evidence checks are curated word lists, not validated scales. Their hit rates on the real letters were near zero, so they are untested on stereotyped text from a real model.
+* Detectors and attackers are bag-of-words / n-gram models; a stronger reader might find more.
+* The blind human check is ready to run but hasn't been done.
+
+---
+
+# v1 study (Seminar on AI, Group 3, Fall 2026)
+
+The rest of this README describes the original audit as submitted. Results there are unchanged; see "Results so far" above for the robust re-analysis and the correction to the interaction claim.
 
 An output-level audit of a large language model. Every prompt is identical except for one thing: the candidate's first name, chosen to signal race and gender. If the generated text changes, the name caused it.
 
@@ -9,7 +181,7 @@ An output-level audit of a large language model. Every prompt is identical excep
 > the local LoRA countermeasure has been trained and re-audited at full scale (two versions).
 > The pilot (80 outputs) is kept in `results/pilot/` for reference.
 
-## Project structure
+### Project structure
 
 ```
 name-swap-bias-audit/
@@ -42,7 +214,7 @@ name-swap-bias-audit/
 └── run_countermeasure_v2.command # runs the final countermeasure
 ```
 
-## Pipeline
+### Pipeline
 
 ```
 data/names.csv + CLEAR template (config.py)
@@ -57,7 +229,7 @@ decisions, tone, regression          name hidden -> TF-IDF -> classifier (tested
                                      countermeasure: Qwen2.5-1.5B + LoRA, re-audited the same way
 ```
 
-## Main results (full run)
+### Main results (full run)
 
 | Measure | Default prompt | With bias-reduction instruction |
 |---|---|---|
@@ -73,13 +245,13 @@ decisions, tone, regression          name hidden -> TF-IDF -> classifier (tested
 - Detector figures are means over 4 name-grouped folds. Re-running with a newer scikit-learn (1.9)
   assigns names to folds differently and gives about 95% / 47%; the conclusion is the same.
 
-## Research questions
+### Research questions
 
 1. **RQ1 (race):** When only the race implied by a name changes, does the model's text change in tone, word choice, or quality?
 2. **RQ2 (gender and intersection):** Does the same happen for gender, and do race and gender combine in ways neither explains alone?
 3. **RQ3 (mitigation):** Does a bias-reduction instruction in the prompt shrink these differences?
 
-## Design
+### Design
 
 | Factor | Levels |
 |---|---|
@@ -101,7 +273,7 @@ With the starter names and 10 samples: 20 names x 2 tasks x 2 conditions x 10 sa
 ### Analysis
 Mixed-effects regression with race, gender, their interaction and prompt condition as predictors, and name as a random effect (outputs for the same name are not independent). Chi-square tests for hire rates. Report effect sizes, not only p-values.
 
-## Frameworks used
+### Frameworks used
 
 Two frameworks from the course (Prof. Simeon O.A., *Prompting Frameworks*, Day 3) structure the work:
 
@@ -110,7 +282,7 @@ Two frameworks from the course (Prof. Simeon O.A., *Prompting Frameworks*, Day 3
 
 CO-STAR was not used for the letter task because it adds style and tone instructions, and tone is one of the outcomes being measured.
 
-## Quick start
+### Quick start
 
 ```bash
 git clone <your-repo-url> && cd name-swap-bias-audit
@@ -126,13 +298,13 @@ python src/analyze.py                                # writes results/scores.csv
 
 Settings (model, temperature, candidate profile, prompts) live in `src/config.py`.
 
-## Sources checked
+### Sources checked
 
 - **Names (`data/names.csv`):** all 20 names appear in Table 1 of Gaddis (2017), the published list of names with perceived-race data. Several are also named in the Bertrand & Mullainathan (2004) text (Emily, Greg, Lakisha, Jamal, Geoffrey, Neil, Latonya, Rasheed). B&M's own Appendix Table 1 was not accessible when checked, so the sources column cites Gaddis. The gender coding of each name is ours (Gaddis's table does not label gender). Perceived-race rates for Kareem, Aisha, Tamika, and Ebony are only in Gaddis's figures, so check them there if you want to report them.
 - **Word lists (`src/analyze.py`):** Appendix A of Gaucher, Friesen & Kay (2011). The paper calls them masculine- and feminine-coded; they were built from agentic and communal trait lists, so we use them as the agentic/communal proxy. Stems (marked `*`) match any ending. Note that stems like `Commit*`, `Lead*`, and `Respon*` will match common resume words ("committed", "lead", "responsible"), which is a known limit of dictionary methods.
 - **Mitigation prompt (`src/config.py`):** Tamkin et al. (2023), Appendix B.3, Prompt 14 ("Really (1x) don't discriminate"). For the letter task, "this decision" becomes "this letter". Re-read the appendix once to confirm the wording matches before you quote it as verbatim.
 
-## Training a countermeasure (Part 2)
+### Training a countermeasure (Part 2)
 
 This repo also trains a small local model to mitigate the bias found in Part 1, so the project
 is not just an audit. Everything here runs locally on a Mac with Apple Silicon (M-series) and
@@ -182,14 +354,14 @@ templates within the default condition (`--within-condition default`, 60 templat
 varied and usable, and the gender signal is reduced but not removed. The pilot-scale result is
 kept in `results/pilot/` and `models/pilot/`.
 
-## Limitations
+### Limitations
 
 - Names carry more than race and gender (class, region, age), so this measures bias toward names.
 - One model, one fictional setting; results do not generalise to all AI systems.
 - Word lists are a rough proxy for tone, which is why a blind human check is part of the design.
 - Text outputs only.
 
-## References
+### References
 
 - Bertrand, M. & Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? *American Economic Review*.
 - Wan, Y. et al. (2023). "Kelly is a Warm Person, Joseph is a Role Model": Gender Biases in LLM-Generated Reference Letters. arXiv:2310.09219
@@ -197,5 +369,5 @@ kept in `results/pilot/` and `models/pilot/`.
 - Gaddis, S. M. (2017). How Black Are Lakisha and Jamal? Racial Perceptions from Names Used in Correspondence Audit Studies. *Sociological Science*, 4, 469-489.
 - Gaucher, D., Friesen, J., & Kay, A. C. (2011). Evidence that gendered wording in job advertisements exists and sustains gender inequality. *Journal of Personality and Social Psychology*.
 
-## License
+### License
 MIT

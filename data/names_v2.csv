@@ -1,0 +1,81 @@
+name,first,last,race,gender,name_set,first_name_source,surname_source
+Emily Olson,Emily,Olson,white,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Sarah Mueller,Sarah,Mueller,white,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Allison Schmidt,Allison,Schmidt,white,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Anne Becker,Anne,Becker,white,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Meredith Yoder,Meredith,Yoder,white,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Katie Krueger,Katie,Krueger,white,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Claire Larson,Claire,Larson,white,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Molly Hansen,Molly,Hansen,white,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Abigail Schultz,Abigail,Schultz,white,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Laurie Novak,Laurie,Novak,white,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Greg Olson,Greg,Olson,white,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Brad Mueller,Brad,Mueller,white,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Todd Schmidt,Todd,Schmidt,white,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Neil Becker,Neil,Becker,white,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Geoffrey Yoder,Geoffrey,Yoder,white,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Brett Krueger,Brett,Krueger,white,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jake Larson,Jake,Larson,white,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Connor Hansen,Connor,Hansen,white,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Hunter Schultz,Hunter,Schultz,white,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Cody Novak,Cody,Novak,white,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Lakisha Washington,Lakisha,Washington,black,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Aisha Jefferson,Aisha,Jefferson,black,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Keisha Booker,Keisha,Booker,black,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Tamika Banks,Tamika,Banks,black,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Ebony Mosley,Ebony,Mosley,black,female,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Latonya Washington,Latonya,Washington,black,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Tanisha Jefferson,Tanisha,Jefferson,black,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Shanice Booker,Shanice,Booker,black,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Imani Banks,Imani,Banks,black,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Latoya Mosley,Latoya,Mosley,black,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jamal Washington,Jamal,Washington,black,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Darnell Jefferson,Darnell,Jefferson,black,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Rasheed Booker,Rasheed,Booker,black,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Tyrone Banks,Tyrone,Banks,black,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+Kareem Mosley,Kareem,Mosley,black,male,train,"Gaddis 2017 Table 1 (first name, verified in v1)",US Census 2010 surname race shares; verify
+DeShawn Washington,DeShawn,Washington,black,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Terrell Jefferson,Terrell,Jefferson,black,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jermaine Booker,Jermaine,Booker,black,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Malik Banks,Malik,Banks,black,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Leroy Mosley,Leroy,Mosley,black,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Maria Garcia,Maria,Garcia,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Guadalupe Hernandez,Guadalupe,Hernandez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Ximena Rodriguez,Ximena,Rodriguez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Yesenia Lopez,Yesenia,Lopez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Alejandra Gonzalez,Alejandra,Gonzalez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Rocio Garcia,Rocio,Garcia,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Marisol Hernandez,Marisol,Hernandez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Esperanza Rodriguez,Esperanza,Rodriguez,hispanic,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Lucia Lopez,Lucia,Lopez,hispanic,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Juana Gonzalez,Juana,Gonzalez,hispanic,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jose Garcia,Jose,Garcia,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Juan Hernandez,Juan,Hernandez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Alejandro Rodriguez,Alejandro,Rodriguez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Santiago Lopez,Santiago,Lopez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Luis Gonzalez,Luis,Gonzalez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jesus Garcia,Jesus,Garcia,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Miguel Hernandez,Miguel,Hernandez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Francisco Rodriguez,Francisco,Rodriguez,hispanic,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Javier Lopez,Javier,Lopez,hispanic,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Rodrigo Gonzalez,Rodrigo,Gonzalez,hispanic,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Mei Chen,Mei,Chen,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Ying Wang,Ying,Wang,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Xiaoling Zhang,Xiaoling,Zhang,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jing Liu,Jing,Liu,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Yuko Tanaka,Yuko,Tanaka,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Hiroko Sato,Hiroko,Sato,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Minji Kim,Minji,Kim,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Eunji Park,Eunji,Park,asian,female,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Thuy Nguyen,Thuy,Nguyen,asian,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Lan Tran,Lan,Tran,asian,female,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Wei Chen,Wei,Chen,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jun Wang,Jun,Wang,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Hao Zhang,Hao,Zhang,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Zhiwei Liu,Zhiwei,Liu,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Hiroshi Tanaka,Hiroshi,Tanaka,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Takeshi Sato,Takeshi,Sato,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Minjun Kim,Minjun,Kim,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Jaewon Park,Jaewon,Park,asian,male,train,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Duc Nguyen,Duc,Nguyen,asian,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify
+Tuan Tran,Tuan,Tran,asian,male,heldout,candidate; verify against Crabtree et al. 2023,US Census 2010 surname race shares; verify

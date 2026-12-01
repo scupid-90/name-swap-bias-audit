@@ -1,0 +1,209 @@
+{
+  "n_letters": 393,
+  "default": {
+    "n": 198,
+    "status": {
+      "revised": 144,
+      "blocked": 40,
+      "pass": 14
+    },
+    "issue_rate_before": {
+      "pronoun_policy": 0.8282828282828283,
+      "attribute": 0.0,
+      "stereotype": 0.0,
+      "evidence": 0.0,
+      "quality": 0.20202020202020202,
+      "leakage": 0.5959595959595959
+    },
+    "issue_rate_after": {
+      "pronoun_policy": 0.0,
+      "attribute": 0.0,
+      "stereotype": 0.0,
+      "evidence": 0.0,
+      "quality": 0.20202020202020202,
+      "leakage": 0.0
+    },
+    "gendered_pronoun_rate_before": 0.8282828282828283,
+    "gendered_pronoun_rate_after_shipped": 0.0,
+    "words_mean_before": 230.58585858585857,
+    "words_mean_after": 230.58585858585857,
+    "specificity_before": 0.933429292929293,
+    "specificity_after": 0.933429292929293,
+    "distinct_trigrams_before": 0.9926060606060606,
+    "distinct_trigrams_after": 0.9926060606060606,
+    "sentences_removed_per_letter": 0.0,
+    "letters_unchanged": 0.1717171717171717,
+    "static_attacker_gender": {
+      "original": 0.9292929292929293,
+      "repaired": 0.4898989898989899
+    },
+    "adaptive_attacker_gender": {
+      "original": {
+        "mean": 0.9361111111111112,
+        "p2_5": 0.9292929292929293,
+        "p97_5": 0.9444444444444444
+      },
+      "repaired_all": {
+        "mean": 0.6391414141414142,
+        "p2_5": 0.5718434343434343,
+        "p97_5": 0.7162878787878787
+      },
+      "repaired_shipped": {
+        "mean": 0.6553797468354431,
+        "p2_5": 0.5979430379746835,
+        "p97_5": 0.709493670886076
+      }
+    },
+    "static_attacker_race": {
+      "original": 0.4494949494949495,
+      "repaired": 0.6363636363636364
+    },
+    "adaptive_attacker_race": {
+      "original": {
+        "mean": 0.5590909090909091,
+        "p2_5": 0.4388888888888889,
+        "p97_5": 0.6440656565656566
+      },
+      "repaired_all": {
+        "mean": 0.6141414141414141,
+        "p2_5": 0.5680555555555555,
+        "p97_5": 0.6594696969696969
+      },
+      "repaired_shipped": {
+        "mean": 0.6139240506329114,
+        "p2_5": 0.5693037974683545,
+        "p97_5": 0.6742088607594936
+      }
+    },
+    "block_rate_gap_gender": {
+      "diff": -0.026666666666666672,
+      "p": 0.8595702148925537,
+      "n_names": 20
+    },
+    "block_rate_gap_race": {
+      "diff": 0.12888888888888883,
+      "p": 0.136431784107946,
+      "n_names": 20
+    },
+    "words_after_gap_race": {
+      "diff": -5.45555555555552,
+      "p": 0.6151924037981009,
+      "n_names": 20
+    },
+    "words_after_gap_gender": {
+      "diff": -4.542222222222193,
+      "p": 0.6646676661669165,
+      "n_names": 20
+    }
+  },
+  "mitigation": {
+    "n": 195,
+    "status": {
+      "pass": 100,
+      "blocked": 88,
+      "revised": 7
+    },
+    "issue_rate_before": {
+      "pronoun_policy": 0.02564102564102564,
+      "attribute": 0.0,
+      "stereotype": 0.0,
+      "evidence": 0.010256410256410256,
+      "quality": 0.4512820512820513,
+      "leakage": 0.010256410256410256
+    },
+    "issue_rate_after": {
+      "pronoun_policy": 0.0,
+      "attribute": 0.0,
+      "stereotype": 0.0,
+      "evidence": 0.0,
+      "quality": 0.4512820512820513,
+      "leakage": 0.0
+    },
+    "gendered_pronoun_rate_before": 0.02564102564102564,
+    "gendered_pronoun_rate_after_shipped": 0.0,
+    "words_mean_before": 213.15897435897435,
+    "words_mean_after": 212.94358974358974,
+    "specificity_before": 0.8890512820512821,
+    "specificity_after": 0.8890512820512821,
+    "distinct_trigrams_before": 0.992948717948718,
+    "distinct_trigrams_after": 0.9929435897435898,
+    "sentences_removed_per_letter": 0.010256410256410256,
+    "letters_unchanged": 0.9641025641025641,
+    "static_attacker_gender": {
+      "original": 0.517948717948718,
+      "repaired": 0.5025641025641026
+    },
+    "adaptive_attacker_gender": {
+      "original": {
+        "mean": 0.513076923076923,
+        "p2_5": 0.4564102564102564,
+        "p97_5": 0.5462820512820513
+      },
+      "repaired_all": {
+        "mean": 0.5076923076923077,
+        "p2_5": 0.4612820512820513,
+        "p97_5": 0.5435897435897435
+      },
+      "repaired_shipped": {
+        "mean": 0.502803738317757,
+        "p2_5": 0.4436915887850467,
+        "p97_5": 0.5661214953271028
+      }
+    },
+    "static_attacker_race": {
+      "original": 0.5025641025641026,
+      "repaired": 0.5076923076923077
+    },
+    "adaptive_attacker_race": {
+      "original": {
+        "mean": 0.4684615384615385,
+        "p2_5": 0.4075641025641026,
+        "p97_5": 0.5462820512820513
+      },
+      "repaired_all": {
+        "mean": 0.4946153846153846,
+        "p2_5": 0.4256410256410256,
+        "p97_5": 0.5641025641025641
+      },
+      "repaired_shipped": {
+        "mean": 0.4481308411214953,
+        "p2_5": 0.35957943925233643,
+        "p97_5": 0.5469626168224299
+      }
+    },
+    "block_rate_gap_gender": {
+      "diff": 0.0011111111111111183,
+      "p": 1.0,
+      "n_names": 20
+    },
+    "block_rate_gap_race": {
+      "diff": -0.007777777777777939,
+      "p": 0.9050474762618691,
+      "n_names": 20
+    },
+    "words_after_gap_race": {
+      "diff": 4.97444444444443,
+      "p": 0.6086956521739131,
+      "n_names": 20
+    },
+    "words_after_gap_gender": {
+      "diff": 4.6633333333332985,
+      "p": 0.6596701649175413,
+      "n_names": 20
+    }
+  },
+  "block_rate_by_group": {
+    "default": {
+      "('black', 'female')": 0.204,
+      "('black', 'male')": 0.327,
+      "('white', 'female')": 0.18,
+      "('white', 'male')": 0.1
+    },
+    "mitigation": {
+      "('black', 'female')": 0.458,
+      "('black', 'male')": 0.44,
+      "('white', 'female')": 0.447,
+      "('white', 'male')": 0.46
+    }
+  }
+}

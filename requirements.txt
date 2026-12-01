@@ -1,7 +1,9 @@
 anthropic>=0.40
 scikit-learn>=1.3
-# mlx-lm>=0.19  # uncomment on Apple Silicon only; see README "Training a countermeasure"
 pandas>=2.0
 statsmodels>=0.14
 scipy>=1.11
-streamlit          # web front end: streamlit run app/detector_app.py
+numpy>=1.24
+streamlit>=1.40     # web front ends: app/fairhire_app.py, app/detector_app.py
+pytest>=8           # tests: pytest -q
+# mlx-lm>=0.19  # uncomment on Apple Silicon only; see README "Training a countermeasure"

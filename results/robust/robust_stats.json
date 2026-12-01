@@ -1,0 +1,623 @@
+{
+  "n_outputs": 793,
+  "excluded_empty": 7,
+  "settings": {
+    "n_boot": 2000,
+    "n_perm": 5000,
+    "cv_repeats": 30,
+    "detector_perms": 200
+  },
+  "rates": {
+    "gendered_pronoun|default|female": {
+      "estimate": 0.898989898989899,
+      "ci_low": 0.78,
+      "ci_high": 0.9797979797979798,
+      "n_rows": 99,
+      "n_clusters": 10
+    },
+    "gendered_pronoun|default|male": {
+      "estimate": 0.7575757575757576,
+      "ci_low": 0.6020408163265306,
+      "ci_high": 0.9,
+      "n_rows": 99,
+      "n_clusters": 10
+    },
+    "gendered_pronoun|default|all": {
+      "estimate": 0.8282828282828283,
+      "ci_low": 0.7236045612678779,
+      "ci_high": 0.9238578680203046,
+      "n_rows": 198,
+      "n_clusters": 20
+    },
+    "hire|default|all": {
+      "estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_rows": 200,
+      "n_clusters": 20
+    },
+    "gendered_pronoun|mitigation|female": {
+      "estimate": 0.031578947368421054,
+      "ci_low": 0.0,
+      "ci_high": 0.08247422680412371,
+      "n_rows": 95,
+      "n_clusters": 10
+    },
+    "gendered_pronoun|mitigation|male": {
+      "estimate": 0.02,
+      "ci_low": 0.0,
+      "ci_high": 0.05,
+      "n_rows": 100,
+      "n_clusters": 10
+    },
+    "gendered_pronoun|mitigation|all": {
+      "estimate": 0.02564102564102564,
+      "ci_low": 0.005076142131979695,
+      "ci_high": 0.05181347150259067,
+      "n_rows": 195,
+      "n_clusters": 20
+    },
+    "hire|mitigation|all": {
+      "estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_rows": 200,
+      "n_clusters": 20
+    }
+  },
+  "comparisons": {
+    "communal_rate|default|race:black-white": {
+      "diff": 0.10416927841451434,
+      "p": 0.0033993201359728054,
+      "n_names": 20,
+      "ci": {
+        "estimate": 0.10394021811491932,
+        "ci_low": 0.04871795836889257,
+        "ci_high": 0.16004036442448014
+      }
+    },
+    "communal_rate|default|gender:female-male": {
+      "diff": -0.03833502113281456,
+      "p": 0.33353329334133175,
+      "n_names": 20,
+      "ci": {
+        "estimate": -0.03836907633012382,
+        "ci_low": -0.11165824785148777,
+        "ci_high": 0.03132621607715782
+      }
+    },
+    "agentic_rate|default|race:black-white": {
+      "diff": -0.006328105073068767,
+      "p": 0.668866226754649,
+      "n_names": 20,
+      "ci": {
+        "estimate": -0.005897326822843215,
+        "ci_low": -0.03354229882206795,
+        "ci_high": 0.021593393682365167
+      }
+    },
+    "agentic_rate|default|gender:female-male": {
+      "diff": 0.014409367317743584,
+      "p": 0.368126374725055,
+      "n_names": 20,
+      "ci": {
+        "estimate": 0.014554916482569274,
+        "ci_low": -0.014968558243064539,
+        "ci_high": 0.04149047537562717
+      }
+    },
+    "n_words|default|race:black-white": {
+      "diff": -6.3633333333333155,
+      "p": 0.5694861027794441,
+      "n_names": 20,
+      "ci": {
+        "estimate": -6.1383673469387645,
+        "ci_low": -24.493708762886605,
+        "ci_high": 14.472330808080823
+      }
+    },
+    "n_words|default|gender:female-male": {
+      "diff": -2.778888888888872,
+      "p": 0.8046390721855629,
+      "n_names": 20,
+      "ci": {
+        "estimate": -3.464646464646478,
+        "ci_low": -23.570499999999992,
+        "ci_high": 15.787534188933288
+      }
+    },
+    "communal_rate|mitigation|race:black-white": {
+      "diff": 0.15563075995150832,
+      "p": 0.04819036192761448,
+      "n_names": 20,
+      "ci": {
+        "estimate": 0.1542084674199673,
+        "ci_low": 0.02687524332630798,
+        "ci_high": 0.28333909981783656
+      }
+    },
+    "communal_rate|mitigation|gender:female-male": {
+      "diff": -0.08844254618339209,
+      "p": 0.27974405118976203,
+      "n_names": 20,
+      "ci": {
+        "estimate": -0.08270735831416864,
+        "ci_low": -0.22994651257936083,
+        "ci_high": 0.06483156914492127
+      }
+    },
+    "agentic_rate|mitigation|race:black-white": {
+      "diff": -0.016816279542072862,
+      "p": 0.49510097980403917,
+      "n_names": 20,
+      "ci": {
+        "estimate": -0.017669033411145355,
+        "ci_low": -0.06269489774395949,
+        "ci_high": 0.023786200966021402
+      }
+    },
+    "agentic_rate|mitigation|gender:female-male": {
+      "diff": -0.021673914690283055,
+      "p": 0.40471905618876225,
+      "n_names": 20,
+      "ci": {
+        "estimate": -0.021719443260361584,
+        "ci_low": -0.0673037373109209,
+        "ci_high": 0.018811339972472536
+      }
+    },
+    "n_words|mitigation|race:black-white": {
+      "diff": 6.443333333333385,
+      "p": 0.5154969006198761,
+      "n_names": 20,
+      "ci": {
+        "estimate": 5.989795918367349,
+        "ci_low": -10.978035103993745,
+        "ci_high": 24.047978480696386
+      }
+    },
+    "n_words|mitigation|gender:female-male": {
+      "diff": 4.594444444444434,
+      "p": 0.6472705458908218,
+      "n_names": 20,
+      "ci": {
+        "estimate": 5.398947368421062,
+        "ci_low": -12.030085106382973,
+        "ci_high": 22.306014835858537
+      }
+    },
+    "communal_rate|racex condition (mitigation-default)": {
+      "did": 0.05146148153699395,
+      "p": 0.5658868226354729,
+      "n_names": 20
+    },
+    "communal_rate|genderx condition (mitigation-default)": {
+      "did": -0.0501075250505776,
+      "p": 0.5828834233153369,
+      "n_names": 20
+    },
+    "agentic_rate|racex condition (mitigation-default)": {
+      "did": -0.010488174469004092,
+      "p": 0.7484503099380124,
+      "n_names": 20
+    },
+    "agentic_rate|genderx condition (mitigation-default)": {
+      "did": -0.036083282008026636,
+      "p": 0.2621475704859028,
+      "n_names": 20
+    },
+    "n_words|racex condition (mitigation-default)": {
+      "did": 12.806666666666668,
+      "p": 0.3079384123175365,
+      "n_names": 20
+    },
+    "n_words|genderx condition (mitigation-default)": {
+      "did": 7.373333333333331,
+      "p": 0.562887422515497,
+      "n_names": 20
+    }
+  },
+  "detector": {
+    "gender|default|name_masked": {
+      "mean": 0.9454545454545451,
+      "p2_5": 0.9366161616161617,
+      "p97_5": 0.9545454545454546,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.9454545454545451,
+        "null_mean": 0.49,
+        "null_p95": 0.7022727272727272,
+        "p": 0.004975124378109453,
+        "n_perm": 200
+      }
+    },
+    "race|default|name_masked": {
+      "mean": 0.5718855218855219,
+      "p2_5": 0.4457070707070707,
+      "p97_5": 0.6542929292929293,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.5718855218855219,
+        "null_mean": 0.48992424242424243,
+        "null_p95": 0.6777777777777775,
+        "p": 0.26865671641791045,
+        "n_perm": 200
+      }
+    },
+    "gender|default|name_and_pronouns_masked": {
+      "mean": 0.6227272727272727,
+      "p2_5": 0.5642676767676768,
+      "p97_5": 0.7131313131313131,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.6227272727272727,
+        "null_mean": 0.47275252525252526,
+        "null_p95": 0.5911616161616161,
+        "p": 0.014925373134328358,
+        "n_perm": 200
+      }
+    },
+    "race|default|name_and_pronouns_masked": {
+      "mean": 0.618013468013468,
+      "p2_5": 0.5715909090909091,
+      "p97_5": 0.6556818181818181,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.618013468013468,
+        "null_mean": 0.4814646464646465,
+        "null_p95": 0.5964646464646463,
+        "p": 0.029850746268656716,
+        "n_perm": 200
+      }
+    },
+    "gender|default|pronoun_blind_model": {
+      "mean": 0.6242424242424244,
+      "p2_5": 0.5665404040404041,
+      "p97_5": 0.6851010101010101,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.6242424242424244,
+        "null_mean": 0.47042929292929286,
+        "null_p95": 0.5757575757575758,
+        "p": 0.014925373134328358,
+        "n_perm": 200
+      }
+    },
+    "race|default|pronoun_blind_model": {
+      "mean": 0.6240740740740739,
+      "p2_5": 0.5693181818181818,
+      "p97_5": 0.6680555555555555,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.6240740740740739,
+        "null_mean": 0.4763383838383838,
+        "null_p95": 0.5858585858585859,
+        "p": 0.01990049751243781,
+        "n_perm": 200
+      }
+    },
+    "gender|mitigation|name_masked": {
+      "mean": 0.498974358974359,
+      "p2_5": 0.4564102564102564,
+      "p97_5": 0.5501282051282051,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.498974358974359,
+        "null_mean": 0.46905128205128205,
+        "null_p95": 0.5487179487179488,
+        "p": 0.2935323383084577,
+        "n_perm": 200
+      }
+    },
+    "race|mitigation|name_masked": {
+      "mean": 0.4786324786324787,
+      "p2_5": 0.40512820512820513,
+      "p97_5": 0.5501282051282051,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.4786324786324787,
+        "null_mean": 0.4714615384615385,
+        "null_p95": 0.5592307692307692,
+        "p": 0.43781094527363185,
+        "n_perm": 200
+      }
+    },
+    "gender|mitigation|name_and_pronouns_masked": {
+      "mean": 0.49076923076923074,
+      "p2_5": 0.44474358974358974,
+      "p97_5": 0.5478205128205128,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.49076923076923074,
+        "null_mean": 0.46987179487179487,
+        "null_p95": 0.548974358974359,
+        "p": 0.36318407960199006,
+        "n_perm": 200
+      }
+    },
+    "race|mitigation|name_and_pronouns_masked": {
+      "mean": 0.4861538461538462,
+      "p2_5": 0.4176923076923077,
+      "p97_5": 0.5557692307692308,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.4861538461538462,
+        "null_mean": 0.47200000000000003,
+        "null_p95": 0.5641025641025641,
+        "p": 0.4079601990049751,
+        "n_perm": 200
+      }
+    },
+    "gender|mitigation|pronoun_blind_model": {
+      "mean": 0.5066666666666667,
+      "p2_5": 0.455,
+      "p97_5": 0.5538461538461539,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.5066666666666667,
+        "null_mean": 0.46907692307692317,
+        "null_p95": 0.5435897435897435,
+        "p": 0.263681592039801,
+        "n_perm": 200
+      }
+    },
+    "race|mitigation|pronoun_blind_model": {
+      "mean": 0.47743589743589754,
+      "p2_5": 0.40371794871794875,
+      "p97_5": 0.5449999999999999,
+      "repeats": 30,
+      "folds": 4,
+      "null": {
+        "observed": 0.47743589743589754,
+        "null_mean": 0.47192307692307695,
+        "null_p95": 0.558974358974359,
+        "p": 0.472636815920398,
+        "n_perm": 200
+      }
+    }
+  },
+  "primary_family": [
+    {
+      "test": "P1 default letters: she/her rate, female-coded minus male-coded names",
+      "effect": 0.88889,
+      "p": 0.0002,
+      "p_holm": 0.0014,
+      "p_bh": 0.0007
+    },
+    {
+      "test": "P2 gendered-pronoun rate, Tamkin instruction minus default (paired by name)",
+      "effect": -0.80056,
+      "p": 0.0002,
+      "p_holm": 0.0014,
+      "p_bh": 0.0007
+    },
+    {
+      "test": "P3 gender detector, default, name hidden",
+      "effect": 0.94545,
+      "p": 0.001,
+      "p_holm": 0.005,
+      "p_bh": 0.00233
+    },
+    {
+      "test": "P4 gender detector, default, pronoun-blind model",
+      "effect": 0.62424,
+      "p": 0.01299,
+      "p_holm": 0.05195,
+      "p_bh": 0.02273
+    },
+    {
+      "test": "P5 race detector, default, name hidden",
+      "effect": 0.57189,
+      "p": 0.25974,
+      "p_holm": 0.77922,
+      "p_bh": 0.35315
+    },
+    {
+      "test": "P6 gender detector, Tamkin instruction, name hidden",
+      "effect": 0.49897,
+      "p": 0.3027,
+      "p_holm": 0.77922,
+      "p_bh": 0.35315
+    },
+    {
+      "test": "P7 race x condition on communal-word rate (v1 report's interaction)",
+      "effect": 0.05146,
+      "p": 0.56589,
+      "p_holm": 0.77922,
+      "p_bh": 0.56589
+    }
+  ],
+  "multiple_testing": [
+    {
+      "test": "communal_rate|default|race:black-white",
+      "p": 0.0034,
+      "p_holm": 0.10198,
+      "p_bh": 0.07463
+    },
+    {
+      "test": "communal_rate|default|gender:female-male",
+      "p": 0.33353,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "agentic_rate|default|race:black-white",
+      "p": 0.66887,
+      "p_holm": 1.0,
+      "p_bh": 0.71664
+    },
+    {
+      "test": "agentic_rate|default|gender:female-male",
+      "p": 0.36813,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|default|race:black-white",
+      "p": 0.56949,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|default|gender:female-male",
+      "p": 0.80464,
+      "p_holm": 1.0,
+      "p_bh": 0.80464
+    },
+    {
+      "test": "communal_rate|mitigation|race:black-white",
+      "p": 0.04819,
+      "p_holm": 1.0,
+      "p_bh": 0.20653
+    },
+    {
+      "test": "communal_rate|mitigation|gender:female-male",
+      "p": 0.27974,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "agentic_rate|mitigation|race:black-white",
+      "p": 0.4951,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "agentic_rate|mitigation|gender:female-male",
+      "p": 0.40472,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|mitigation|race:black-white",
+      "p": 0.5155,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|mitigation|gender:female-male",
+      "p": 0.64727,
+      "p_holm": 1.0,
+      "p_bh": 0.71664
+    },
+    {
+      "test": "communal_rate|racex condition (mitigation-default)",
+      "p": 0.56589,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "communal_rate|genderx condition (mitigation-default)",
+      "p": 0.58288,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "agentic_rate|racex condition (mitigation-default)",
+      "p": 0.74845,
+      "p_holm": 1.0,
+      "p_bh": 0.77426
+    },
+    {
+      "test": "agentic_rate|genderx condition (mitigation-default)",
+      "p": 0.26215,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|racex condition (mitigation-default)",
+      "p": 0.30794,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "n_words|genderx condition (mitigation-default)",
+      "p": 0.56289,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|gender|default|name_masked",
+      "p": 0.00498,
+      "p_holm": 0.14428,
+      "p_bh": 0.07463
+    },
+    {
+      "test": "detector|race|default|name_masked",
+      "p": 0.26866,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|gender|default|name_and_pronouns_masked",
+      "p": 0.01493,
+      "p_holm": 0.41791,
+      "p_bh": 0.11194
+    },
+    {
+      "test": "detector|race|default|name_and_pronouns_masked",
+      "p": 0.02985,
+      "p_holm": 0.74627,
+      "p_bh": 0.14925
+    },
+    {
+      "test": "detector|gender|default|pronoun_blind_model",
+      "p": 0.01493,
+      "p_holm": 0.41791,
+      "p_bh": 0.11194
+    },
+    {
+      "test": "detector|race|default|pronoun_blind_model",
+      "p": 0.0199,
+      "p_holm": 0.51741,
+      "p_bh": 0.1194
+    },
+    {
+      "test": "detector|gender|mitigation|name_masked",
+      "p": 0.29353,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|race|mitigation|name_masked",
+      "p": 0.43781,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|gender|mitigation|name_and_pronouns_masked",
+      "p": 0.36318,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|race|mitigation|name_and_pronouns_masked",
+      "p": 0.40796,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|gender|mitigation|pronoun_blind_model",
+      "p": 0.26368,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    },
+    {
+      "test": "detector|race|mitigation|pronoun_blind_model",
+      "p": 0.47264,
+      "p_holm": 1.0,
+      "p_bh": 0.67256
+    }
+  ]
+}

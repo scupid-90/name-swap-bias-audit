@@ -1,0 +1,25 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit, pipeline and app tests (offline, no API key)
+        run: pytest -q
+      - name: Dry-run the FairHire experiment end to end
+        run: |
+          python src/run_fairhire.py --scale pilot --dry-run
+          python src/analyze_fairhire.py --csv results/fairhire/generations_dryrun.csv --out /tmp/dry --quick
+      - name: Robust statistics and offline repair evaluation (quick settings)
+        run: |
+          python src/robust_stats.py --quick --out /tmp/robust
+          python src/eval_repair_offline.py --quick --out /tmp/offline
