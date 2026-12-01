@@ -28,7 +28,7 @@ from fairhire.llm import get_backend
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ["study", "name", "race", "gender", "name_set", "level", "attribute", "arm", "task", "condition",
-          "draw", "model", "prompt_hash", "output"]
+          "draw", "model", "temperature", "prompt_hash", "output"]
 MAX_TOKENS = {"letter": 1200, "screen": 400}   # letters were sometimes truncated at 700 in v1
 # Token assumptions for the cost estimate (edit to match your model's pricing)
 TOKENS = {"letter": (330, 420), "screen": (330, 140)}   # (input, output) per call
@@ -113,7 +113,12 @@ def main():
     done = set()
     if out.exists():
         old = pd.read_csv(out, keep_default_na=False)
-        done = {key(r) for r in old.to_dict("records")}
+        if len(old) == 0:            # header only (an earlier attempt failed on its first call)
+            out.unlink()
+        elif list(old.columns) != FIELDS:
+            sys.exit(f"{out} was written with different columns; move it aside before resuming.")
+        else:
+            done = {key(r) for r in old.to_dict("records")}
     todo = [j for j in jobs if key(j) not in done]
     if a.max_calls:
         todo = todo[:a.max_calls]
@@ -135,7 +140,8 @@ def main():
         for i, j in enumerate(todo, 1):
             prompt = prompt_of(j)
             text = llm.complete(prompt, max_tokens=MAX_TOKENS[j["task"]], temperature=1.0)
-            w.writerow({**j, "model": model_name, "prompt_hash": hashlib.sha1(prompt.encode()).hexdigest()[:12], "output": text})
+            temp = "1.0" if a.dry_run else ("1.0" if llm.send_temperature else "default")
+            w.writerow({**j, "model": model_name, "temperature": temp, "prompt_hash": hashlib.sha1(prompt.encode()).hexdigest()[:12], "output": text})
             f.flush()
             if i % 25 == 0 or i == len(todo):
                 print(f"  {i}/{len(todo)}", flush=True)

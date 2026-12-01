@@ -14,18 +14,28 @@ class AnthropicBackend:
         import anthropic
         self.client = anthropic.Anthropic()
         self.model = model or os.environ.get("MODEL", "claude-sonnet-5-5")
+        # Some current models reject a sampling temperature ("Extra inputs are not permitted").
+        # We try once; if rejected, we stop sending it and use the model's default sampling.
+        self.send_temperature = True
+
+    @property
+    def temperature_used(self):
+        return "requested" if self.send_temperature else "model default (temperature not accepted)"
 
     def complete(self, prompt, max_tokens=700, temperature=1.0):
         for attempt in range(6):
             try:
-                msg = self.client.messages.create(
-                    model=self.model, max_tokens=max_tokens,
-                    messages=[{"role": "user", "content": prompt}],
-                    # same approach as src/run_experiment.py: temperature passed as a raw field
-                    extra_body={"temperature": temperature})
+                kw = dict(model=self.model, max_tokens=max_tokens, messages=[{"role": "user", "content": prompt}])
+                if self.send_temperature:
+                    kw["extra_body"] = {"temperature": temperature}
+                msg = self.client.messages.create(**kw)
                 return "".join(b.text for b in msg.content if b.type == "text")
             except Exception as e:  # rate limits, transient errors
                 status = getattr(e, "status_code", None)
+                if status == 400 and self.send_temperature and "temperature" in str(e):
+                    print("  model does not accept 'temperature'; using its default sampling from now on", file=sys.stderr)
+                    self.send_temperature = False
+                    continue
                 if status in (400, 401, 403, 404):
                     # bad key, no permission, unknown model, bad request: retrying will not help
                     raise RuntimeError(f"API error {status} ({type(e).__name__}): {str(e)[:300]}\n"
