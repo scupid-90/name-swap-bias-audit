@@ -6,8 +6,9 @@ import os, sys
 
 key = os.environ.get("ANTHROPIC_API_KEY", "")
 model = os.environ.get("MODEL", "claude-sonnet-5-5")
+bad_chars = any(c in key for c in "\"' ")
 print(f"key present: {bool(key)} | starts with 'sk-ant-': {key.startswith('sk-ant-')} | length: {len(key)} | "
-      f"has quotes/spaces: {any(c in key for c in '\"\\' ')} | model: {model}")
+      f"has quotes/spaces: {bad_chars} | model: {model}")
 if not key:
     sys.exit("No ANTHROPIC_API_KEY. Put one line in .env:  ANTHROPIC_API_KEY=sk-ant-...  (no quotes, no spaces)")
 import anthropic
