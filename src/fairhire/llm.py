@@ -25,6 +25,12 @@ class AnthropicBackend:
                     extra_body={"temperature": temperature})
                 return "".join(b.text for b in msg.content if b.type == "text")
             except Exception as e:  # rate limits, transient errors
+                status = getattr(e, "status_code", None)
+                if status in (400, 401, 403, 404):
+                    # bad key, no permission, unknown model, bad request: retrying will not help
+                    raise RuntimeError(f"API error {status} ({type(e).__name__}): {str(e)[:300]}\n"
+                                       "401 = the API key in .env is wrong, expired or revoked; 404 = model name not available "
+                                       "to this key (set MODEL=...); 400 often = credit balance too low.") from e
                 wait = 2 ** attempt
                 print(f"  retry in {wait}s ({type(e).__name__}: {str(e)[:80]})", file=sys.stderr)
                 time.sleep(wait)

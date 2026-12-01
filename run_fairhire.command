@@ -24,6 +24,7 @@ export PYTHONUNBUFFERED=1
 pip install -q -r requirements.txt >> "$LOG" 2>&1
 stamp "Environment ready ($(python --version 2>&1))"
 
+if ! python src/check_api.py | tee -a "$STATUS"; then stamp "FAILED preflight: API check failed (see line above)"; exit 1; fi
 python src/run_fairhire.py --scale "$SCALE" --estimate | tee -a "$STATUS"
 run "1/5 Generate letters and screening decisions" python src/run_fairhire.py --scale "$SCALE"
 run "2/5 Train gate detector on new train-name letters" python src/train_fairhire_detector.py --csv results/fairhire/generations.csv --out models/fairhire_detector_v2.pkl
