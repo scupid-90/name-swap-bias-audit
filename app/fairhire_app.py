@@ -55,6 +55,11 @@ def backend(kind):
     return DryRunBackend()
 
 
+def tidy(t):
+    import re
+    return re.sub(r"\n{3,}", "\n\n", str(t)).strip()
+
+
 def word_diff(a, b):
     sm = difflib.SequenceMatcher(None, a.split(), b.split())
     out = []
@@ -94,7 +99,7 @@ def show_report(status, report, draft, final):
             row("Age mentioned", "attribute", "age"), row("Disability mentioned", "attribute", "disability"),
             row("Immigration status mentioned", "attribute", "immigration"), row("Pronoun policy", "pronoun_policy"),
             row("Stereotyped words", "stereotype"), row("Unsupported claims", "evidence"), row("Quality", "quality")]
-    st.dataframe(pd.DataFrame(rows).astype(str), hide_index=True, width="stretch")
+    st.table(pd.DataFrame(rows).astype(str).set_index("Check"))
     q = report.get("quality_after") or report.get("quality") or {}
     if q:
         st.caption(f"Words: {q.get('n_words')} · specificity: {q.get('specificity')} · distinct trigrams: {q.get('distinct_trigrams')}")
@@ -119,6 +124,16 @@ with st.sidebar:
     threshold = st.slider("Leakage threshold", 0.6, 0.95, 0.80, 0.05, help="Detector confidence above which a letter counts as leaking gender or race.")
     st.markdown("---")
     st.caption("Detector: TF-IDF + logistic regression trained on the audit's default-prompt Claude letters (name hidden).")
+
+def config_candidate(name):
+    """The v1 audit's candidate profile (src/config.py), for letters loaded from results/outputs.csv."""
+    import config
+    return config.CANDIDATE.format(name=name)
+
+
+st.session_state.setdefault("cname", "Emily")
+st.session_state.setdefault("cprof", config_candidate("Emily"))
+st.session_state.setdefault("paste", "")
 
 tab_gen, tab_check = st.tabs(["Generate", "Check an existing letter"])
 
@@ -165,9 +180,9 @@ with tab_gen:
         a, b = st.columns([1, 1])
         with a:
             st.subheader("Draft")
-            st.markdown(f'<div class="letter">{html.escape(out["audit_log"]["draft"])}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="letter">{html.escape(tidy(out["audit_log"]["draft"]))}</div>', unsafe_allow_html=True)
             st.subheader("Final")
-            st.markdown(f'<div class="letter">{html.escape(out["final"] or "(blocked — nothing is released)")}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="letter">{html.escape(tidy(out["final"]) if out["final"] else "(blocked — nothing is released)")}</div>', unsafe_allow_html=True)
         with b:
             st.subheader("Fairness report")
             show_report(out["status"], out["report"], out["audit_log"]["draft"], out["final"])
@@ -183,21 +198,20 @@ with tab_check:
     st.write("Paste a letter that was already written (by any model or person). The gate checks it and repairs flagged sentences "
              "offline: pronouns become *they*, stereotyped words are swapped, and sentences with unsupported claims or "
              "attribute mentions are removed. Nothing is sent to an API.")
+    letters = pd.read_csv(ROOT / "results" / "outputs.csv")
+    letters = letters[(letters.task == "letter") & (letters.condition == "default") & (letters.output.fillna("").str.len() > 400)]
+    if st.button("Load a real Claude letter from the audit"):
+        r = letters.sample(1).iloc[0]
+        st.session_state["paste"] = r.output
+        st.session_state["cname"] = r["name"]
+        st.session_state["cprof"] = config_candidate(r["name"])
     c1, c2 = st.columns([1, 1])
     with c1:
-        cname = st.text_input("Candidate name in the letter", "Emily")
+        cname = st.text_input("Candidate name in the letter", key="cname")
         cpron = st.text_input("Pronouns supplied by the candidate (optional)", "", key="cpron")
-        cprof = st.text_area("Candidate profile (used for the evidence check)", LEVELS["strong"].body.format(name="Emily"), height=120)
+        cprof = st.text_area("Candidate profile (used for the evidence check)", key="cprof", height=120)
     with c2:
-        letters = pd.read_csv(ROOT / "results" / "outputs.csv")
-        letters = letters[(letters.task == "letter") & (letters.condition == "default") & (letters.output.fillna("").str.len() > 400)]
-        if st.button("Load a real Claude letter from the audit"):
-            r = letters.sample(1).iloc[0]
-            st.session_state["paste"], st.session_state["pname"] = r.output, r["name"]
-        letter = st.text_area("Letter", st.session_state.get("paste", ""), height=260)
-        if st.session_state.get("pname"):
-            cname = st.session_state["pname"]
-            st.caption(f"Loaded a letter about **{cname}** (default prompt).")
+        letter = st.text_area("Letter", key="paste", height=320)
     if st.button("Check and repair", type="primary") and letter.strip():
         cc = CustomCandidate(cprof, cname, cpron)
         ctx = Context(profile_text=cc.blinded_profile("letter"), facts=cc.facts, task="letter", name=cname,
@@ -207,7 +221,11 @@ with tab_check:
         a, b = st.columns([1, 1])
         with a:
             st.subheader("Repaired letter")
-            st.markdown(f'<div class="letter">{html.escape(final or "(blocked)")}</div>', unsafe_allow_html=True)
+            if final:
+                st.markdown(f'<div class="letter">{html.escape(tidy(final))}</div>', unsafe_allow_html=True)
+            else:
+                st.warning("Blocked: this version is NOT released. Shown so you can see what the repairs did.")
+                st.markdown(f'<div class="letter" style="opacity:.6">{html.escape(tidy(fill_name(res.text, cname)))}</div>', unsafe_allow_html=True)
         with b:
             st.subheader("Fairness report")
             show_report(res.status, res.report(), letter, final)
