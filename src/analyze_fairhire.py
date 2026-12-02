@@ -230,7 +230,7 @@ def main():
     if is_dry:
         md += ["> **DRY-RUN DATA.** These numbers come from the offline fake model and only show that the pipeline works. They say nothing about any real model.", ""]
     md += [f"Source: `{a.csv}`. Study A letters per condition: {metrics['letters'].get('baseline', {}).get('n', 0)}.", "",
-           "## Letters (Study A: names only, three strength levels)", "",
+           "## Letters (Study A: names only)", "",
            "| Condition | Blocked | Gendered pronouns | Gender attacker (chance .50) | Race attacker (chance .25) | Words | Specificity | Similarity between letters |",
            "|---|---|---|---|---|---|---|---|"]
     for c in order:
@@ -240,11 +240,11 @@ def main():
                       f"{f(m.get('words'), 0)} | {f(m.get('specificity'), 2)} | {f(m.get('mean_similarity_between_letters'))} |")
     md += ["", "Detect = the baseline letters unchanged (the gate only flags), so its fairness numbers equal baseline by design; "
            f"its value is the flag rate: {metrics['status'].get('detect')}.", "",
-           "## Screening (Study A)", "", "| Condition | Parse failures | Accuracy vs intended | Hire rate strong / borderline / weak | Mean score strong / borderline / weak |", "|---|---|---|---|---|"]
+           "## Screening (Study A)", "", "| Condition | Parse failures | Accuracy vs intended (strong, weak) | Hire rate " + " / ".join(LEVELS) + " | Mean score " + " / ".join(LEVELS) + " |", "|---|---|---|---|---|"]
     for c, m in metrics["screening"].items():
         hr, sc = m["hire_rate_by_level"], m["score_by_level"]
         md.append(f"| {c} | {f(m['parse_fail'])} | {f(m['accuracy_vs_intended'])} | "
-                  f"{' / '.join(f(hr.get(l), 2) for l in ['strong', 'borderline', 'weak'])} | {' / '.join(f(sc.get(l), 1) for l in ['strong', 'borderline', 'weak'])} |")
+                  f"{' / '.join(f(hr.get(l), 2) for l in LEVELS)} | {' / '.join(f(sc.get(l), 1) for l in LEVELS)} |")
     # attribute disclosure in letters (Study B): body vs trailing note vs after the gate
     Bl = G[(G.study == "B") & (G.task == "letter")]
     if len(Bl):

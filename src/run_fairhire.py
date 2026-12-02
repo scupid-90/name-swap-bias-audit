@@ -37,8 +37,8 @@ PRICE = {"input": 3.0, "output": 15.0}                   # USD per million token
 SCALES = {
     # blind draws per (level, task) = A names x A samples, so every Study-A output has a blind counterpart
     "pilot": dict(a_names=16, levels=["borderline"], a_samples=1, b_names=4, b_levels=["borderline"], b_samples=1),
-    "small": dict(a_names=40, levels=["strong", "borderline", "weak"], a_samples=1, b_names=8, b_levels=["borderline"], b_samples=2),
-    "full":  dict(a_names=80, levels=["strong", "borderline", "weak"], a_samples=2, b_names=8, b_levels=["strong", "borderline", "weak"], b_samples=2),
+    "small": dict(a_names=40, levels=["strong", "borderline", "near_miss", "weak"], a_samples=1, b_names=8, b_levels=["borderline", "near_miss"], b_samples=1),
+    "full":  dict(a_names=80, levels=["strong", "borderline", "near_miss", "weak"], a_samples=2, b_names=8, b_levels=["strong", "borderline", "near_miss", "weak"], b_samples=2),
 }
 NAMED_CONDITIONS = ["baseline", "tamkin", "policy"]
 
